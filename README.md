@@ -860,6 +860,7 @@ The editor runs what VS Code extensions wrap (rust-analyzer, gopls, clangd, Pyri
 
 | Agent | Sign-in | Status |
 | :--- | :--- | :--- |
+| Roque, the agent that comes with the app | None of its own: a saved API key, a model on your computer (Ollama, LM Studio), or an agent you're already signed in to, such as Claude Code or Codex | Tested live in part |
 | Claude Code | Claude subscription or API key | Tested live |
 | Codex | ChatGPT subscription or API key | Tested live |
 | OpenCode | Provider of your choice | Tested live |
@@ -870,7 +871,7 @@ The editor runs what VS Code extensions wrap (rust-analyzer, gopls, clangd, Pyri
 | Hermes Agent (`hermes`) | OpenRouter key (`OPENROUTER_API_KEY`, recommended), another provider's key, or `hermes model` | Runs over the Agent Client Protocol (`hermes acp`: its models, modes, reasoning effort and Roque's tools in `session/new`), else `hermes -z`; checked live with 1.0.8 up to the prompt, without a provider set up |
 | GitHub Copilot CLI, Amp, Qwen Code, Kimi Code, Goose, Aider, Crush, Droid, Auggie, Cline, Kiro, Mistral Vibe, OpenHands, Qoder, CodeBuddy, Kilo, Continue, Junie | Each CLI's own | Built from official docs; marked *Not tested live* |
 
-The model picker lists what each CLI offers your account, asked of the CLI itself: `codex debug models`, `gemini models list` (for its auth type; previews only with access to them), `opencode models` and `kilo models` (under each provider), `kimi provider list`, and on *Refresh models* `devin models list`, `agy models` and Cursor CLI's `agent models`. The quick ones list again when the picker opens and the list is over 30 minutes old, the last list showing meanwhile; before a first list it offers the ids the CLI names itself (Claude Code's aliases, 1M ones and full ids, and the model in its settings).
+The model picker lists what each CLI offers your account, asked of the CLI itself: `codex debug models`, `opencode models` and `kilo models` (under each provider), `kimi provider list`, and on *Refresh models* `devin models list`, `agy models` and Cursor CLI's `agent models`. The quick ones list again when the picker opens and the list is over 30 minutes old, the last list showing meanwhile; before a first list it offers the ids the CLI names itself (Claude Code's aliases, 1M ones and full ids, and the model in its settings).
 
 Settings → Agents shows each CLI's version, sign-in, install command and docs. A CLI that isn't installed has **Install** there and in the agent picker: Roque shows the vendor's own command first (`curl -fsSL https://antigravity.google/cli/install.sh | bash`, or its PowerShell line on Windows), runs it in a terminal tab when you click Install, then finds the CLI, reads its version and sign-in and lists its models.
 
@@ -953,6 +954,7 @@ Everything lives in `~/.roque/settings.json` (comments and trailing commas allow
 | :--- | :--- |
 | `roque app [PATH]` | Open the desktop app on a repository, a folder of repositories or a `.code-workspace` file. |
 | `roque ask "…" [--agent] [--output json]` | One agent, one job, without the app: for scripts and CI. |
+| `roque agent run "…" --model PROVIDER/MODEL` · `roque agent models` | One task with Roque's own agent, on an API key or a local model; the models it can use now. |
 | `roque task new\|ls\|show\|assign\|answer\|message\|cancel\|run-now` | Goals and task trees that `roqued` spreads across your agents. |
 | `roque schedule ls\|add\|rm\|run\|enable\|disable\|history` | Prompts that `roqued` runs on a timetable, or when something happens, with an agent, a pipeline or a CLI. |
 | `roque accounts ls\|add\|remove\|use` | Accounts per agent CLI, their usage and the one in use. |
@@ -965,7 +967,7 @@ Everything lives in `~/.roque/settings.json` (comments and trailing commas allow
 | `roque daemon start\|stop\|restart\|status` · `roque doctor` | Manage `roqued` and check the setup. |
 | `roque run CMD` · `roque wrap CLI` | Run a command with compressed output, or open an agent CLI with session hooks. |
 | `roque models list\|pull` · `roque stats` · `roque export\|import` | Local embedding models, token savings and memory export. |
-| `roque update [--check]` · `roque release keygen\|sign-feed\|verify-feed` | Check for (and download) a new version; make the update key and the signed feed. |
+| `roque update [--check]` | Check for (and download) a new version. |
 
 ## FAQ
 
