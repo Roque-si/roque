@@ -45,6 +45,7 @@ You already pay for more than one coding agent. Each one lives in its own termin
 | Parallel work means juggling tabs and hoping. | A task engine that runs agents in parallel within each provider's limits, with reviews and a full event log. |
 | Long histories burn tokens. | Compressed history, code sent as AST slices, and a panel that shows exactly what each agent received. |
 | Each role's prompt is written once per CLI, and every agent works alone. | Team templates: a planner, builders and a reviewer on different providers, each with its own subagents and models. |
+| An agent asks for permission and waits until you are back at your desk. | Your phone shows it, and you allow it, deny it or answer it from there. |
 | Dev servers and watchers agents start keep running unseen. | One Running view: every agent, subagent, process and port, each with Stop. |
 | Skills, MCP servers and commands differ per CLI. | One table of what every agent can use, with one-click sharing and undo. |
 | Recurring checks are a cron job you wrote, or a vendor's cloud. | Schedules: any agent, pipeline or CLI runs a prompt on a timetable, or when a chat ends, a commit lands or a pull request's checks fail, on your Mac, within your limits, and leaves a chat. |
@@ -116,6 +117,7 @@ Updates are manual for now. API keys go to the Secret Service (GNOME Keyring, KW
 </p>
 
 - **Chats take turns on a file.** When agents work in the same folder, the one that needs a file another chat is changing waits until that reply ends, at no cost, and says whom it waits for. On different files they work at the same time, and in worktrees of their own they never meet.
+- **Long work goes on without the agent.** A build, a release or a long run of tests can be a job. It belongs to Roque's background service, so it goes on with the chat closed, the model changed or the app quit, and the computer stays awake for it. When it ends, Roque writes in the chat how it went and the agent goes on from there. Waiting for it spends no tokens.
 - **What you send while an agent works is sorted.** A question is answered at once, only reading, and the agent goes on. A task of its own offers **Run in parallel**: another agent does it in its own Git worktree, and you merge it when you like. A correction points at **Steer**. The rest waits its turn, as does anything that isn't clear.
 
 <p align="center">
@@ -211,6 +213,22 @@ Open another chat in a tab with the **+** over the conversation, or ⌘-click it
     <img src="docs/img/roque-chats-side-light.webp" width="900" alt="Two chats side by side: Claude Code finished the checkout in one, and in the other Codex CLI runs the tests of a fix">
   </picture>
 </p>
+
+### Follow your chats from your phone
+
+Add an iPhone, an iPad or an Android phone in **Settings › Phones** and it shows this computer's chats as they go. Read a reply, answer a question, allow or deny a command, start a chat, stop an agent, open a file that a reply names, read the changes, commit and push. The agents go on running on your computer, whatever CLI they are; the phone is their remote. Its app isn't in the App Store or Google Play yet: [ask to test it](https://roque.run/product/remote-control/#testers). Notifications aren't available yet.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/roque-phone-dark.webp">
+    <img src="docs/img/roque-phone-light.webp" width="900" alt="The phone app on three iPhones: the chats that need you, one of them with its command and Deny and Allow once; that chat, where Claude Code asks to push a branch; and its changes, a file open, with Undo and Commit">
+  </picture>
+</p>
+
+- **Your bots and schedules are there too.** In a message, `@` names a bot or a file of the project, and `/` a command or a skill. *Bots* shows who can work in each project. *Schedules* shows what runs by itself and how its last run went: run it now, turn it off or make a new one.
+- **You add each phone at the computer.** Scan a QR code that works once, for two minutes, then press *Add* there. There is no account.
+- **You decide what each one may do.** *Watch*, *Reply* or *Control*, and less in the projects you choose: a project you don't share isn't there for that phone. No phone can add another, turn on Full access or see a secret, and Settings › Phones lists what each one did.
+- **Only the two of them can read it.** Phone and computer talk through Roque's relay, or straight over your Wi-Fi if you turn that on, encrypted end to end.
 
 ### Decide what an agent may do, and what it reaches
 
@@ -375,11 +393,22 @@ The sidebar's header names the product showing: **Code by Roque ⌄** or **Shiel
   </picture>
 </p>
 
-- **A browser next to the chat (macOS and Windows).** Links in replies and the dev servers agents start open in a Web pane with an address bar, back and forward, reload, zoom and "Open in browser". ⌘-click still opens your browser. A port an agent's server listens on is one click from a preview; nothing opens by itself.
+- **A browser next to the chat (macOS and Windows).** Links in replies and the dev servers agents start open in a Web pane with an address bar, back and forward, reload, zoom and "Open in browser". ⌘-click still opens your browser. A port an agent's server listens on is one click from a preview; nothing opens by itself. You write in it as in any browser: the page you click has the keyboard, and copy, paste and undo are its own.
+- **It searches, and takes a browser's keys.** An address opens, and any other words go to Google; a path of your computer is never sent. ⌘R reloads the page and ⇧⌘R does it without the cache, ⌘L goes to the address, ⌘F finds words in the page, ⌘[ and ⌘] go back and forward, and ⌘+ and ⌘− zoom. On Windows the keys are the ones Chrome and Edge use.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/img/roque-web-agent-dark.webp">
     <img src="docs/img/roque-web-agent-light.webp" width="900" alt="An agent signing in on a dev server in the Web pane: the chat shows a live card with a picture of the page, the pane a strip with what the agent does and Stop">
+  </picture>
+</p>
+
+- **Your sign-ins, from the browser you use.** *Import sign-ins…* in the pane's ⋯ menu copies the cookies of the sites you pick, so they open here already signed in: from Chrome, Arc, Brave, Edge, Dia, Vivaldi, Opera, Firefox, Zen, Safari and more. Nothing changes in the other browser, and macOS asks you before Roque gets its key. Only you can do it: no agent has a tool for it, and none sees a cookie. On Windows it works with Firefox and its kin, since the others lock their cookies there.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/roque-web-signins-dark.webp">
+    <img src="docs/img/roque-web-signins-light.webp" width="900" alt="Import sign-ins over the Web pane: from Chrome, the sites with a sign-in and when each was last used, the page's own site already picked, and Import 1 site">
   </picture>
 </p>
 
@@ -392,9 +421,10 @@ The sidebar's header names the product showing: **Code by Roque ⌄** or **Shiel
   </picture>
 </p>
 
-- **Artifact cards.** Every file a reply makes, edits or mentions that Roque can show gets a card, with a thumbnail for pictures: HTML and PDF open in the browser, images and SVG with zoom and pan, Markdown rendered, CSV as a table, Mermaid drawn. Each viewer can reveal the file in Finder, open it in its default app or copy its path. Files opened from the tree, quick open, the Git tab or a link go the same way: images, PDF, audio and video open in their viewers, never as text.
+- **Every file a reply names opens.** A path in an agent's words is a link when the file is there: a click opens it in Roque at its line, or in its own app when Roque can't show it, and a right click attaches it to the chat, copies its path or reveals it. No click runs a program or a script.
+- **Cards for what a reply made.** A report, a chart, a ZIP archive, a spreadsheet saved in Downloads: each gets a card with its kind and size, with a thumbnail for pictures. HTML and PDF open in the browser, images and SVG with zoom and pan, Markdown rendered, CSV as a table, Mermaid drawn. Each viewer can reveal the file in Finder, open it in its default app or copy its path. Files opened from the tree, quick open, the Git tab or a link go the same way: images, PDF, audio and video open in their viewers, never as text.
 - **`roque_preview`.** Agents can propose a page or a project file through Roque's MCP server; the proposal is a card with Open, never a window that steals focus.
-- **Agents that use the page.** A chat's agent drives its Web pane with `web_*` tools: an outline of the page with refs, click, type, hover, scroll, select, keys, screenshots, the console, the network log, page settings and waits, all in Roque's own webview (no Chrome, no Playwright). It works on localhost and the sites you opened; any other site asks you first. It never types into a password field, every action rings the element on the page, and the pane's Stop ends it for that reply. The chat's step shows the page as a live card, then folds to "Used the browser". A read-only chat can look but not click.
+- **Agents that use the page.** A chat's agent drives its Web pane with `web_*` tools: tabs to open, pick and close, an outline of the page with refs, click, type, hover, scroll, select, keys, files, screenshots, the console, the network log, page settings and waits, all in Roque's own webview (no Chrome, no Playwright). It works on localhost and the sites you opened or named in the chat; any other site asks you first. What you were reading stays in its tab. It attaches your project's files to a post or a form by itself, with no file dialog; any other file asks you first, and one that looks like it holds secrets never goes. It never types into a password field, every action rings the element on the page, and the pane's Stop ends it for that reply. The chat's step shows the page as a live card, then folds to "Used the browser". A read-only chat can look but not click.
 - **Annotate.** Click an element or drag a box in the Web pane (⌘⇧D) and the composer gets its outline, selector, a cropped picture and, in React, Vue or Svelte dev builds, its source file and line.
 - **Developer tools.** The pane's panel button (⌥⌘I) opens Network, Console, Elements and Page settings under the page. Network lists every request with status, type, size, time and a waterfall, filters by type and search (`status:4xx`, `method:POST`), and shows headers, payload, a preview, the response and timing, with Preserve log, Disable cache, throttling (Fast 3G, Slow 3G, Offline) and Copy as cURL. The Console keeps logs, warnings, errors and failed requests with links to the project's files, and runs JavaScript in the page. Elements shows the markup; hovering a node highlights it on the page, picking one on the page selects it, with its box model and computed styles. Page settings lays the page out as an iPhone, Pixel, iPad or laptop (scaled to fit), sets the user agent, touch, color scheme, reduced motion, location, language and time zone, and clears cookies, storage or the cache after asking. WebKit's Web Inspector (Edge DevTools on Windows) is one click away. Agents get the same data: `web_network`, `web_console` and `web_emulate`, with credentials and passwords hidden.
 
@@ -412,7 +442,7 @@ The sidebar's header names the product showing: **Code by Roque ⌄** or **Shiel
 </picture>
 </p>
 
-- **Untrusted by default.** Pages get no bridge into Roque. An HTML artifact is served read-only from its own folder through `roque-artifact://`, offline unless you allow the network for it. Popups go to your browser, downloads ask first, and cookies live in Roque's own store under `~/.roque/web`, with Clear browsing data a click away.
+- **Untrusted by default.** Pages get no bridge into Roque. An HTML artifact is served read-only from its own folder through `roque-artifact://`. It loads nothing from the network unless you allow that; a page from outside the project never does, and the text of the files beside it isn't its to read. A popup opens a tab, and only when you click; downloads ask first, and cookies live in Roque's own store under `~/.roque/web`, with Clear browsing data a click away.
 
 ### Run the iOS app beside the chat
 
@@ -439,7 +469,7 @@ The sidebar's header names the product showing: **Code by Roque ⌄** or **Shiel
 
 - **Android emulators in a pane (macOS, Windows, Linux).** Your virtual devices and running emulators in one picker, Boot without an emulator window, the screen inside Roque, and clicks, drags and typing sent to it; Back, Home, Recents and Rotate beside it. Connected phones stay off limits until you allow one in Settings › Devices › Phones.
 - **Build & Run, hot reload and reload.** Gradle, Flutter, React Native and Expo apps build, install and launch on the emulator you chose, with progress in the status bar. Flutter hot reloads and restarts, React Native and Expo reload through Metro, Swift apps use InjectionIII if you turned it on, and native apps rebuild. After an agent's turn changes files, Flutter hot reloads and the web pane reloads by themselves (Settings › Devices).
-- **Agents work the device in a loop.** The same `device_*` tools drive iOS simulators and Android emulators: look (`device_screenshot`, `device_ui_tree`), act (`device_tap` by label or id, `device_swipe`, `device_type`, `device_button`, `device_open_url`), check again, and `device_reload` after changing code. Each action shows as a ring, and on both the iOS and Android panes a bar names the agent at work, with Stop.
+- **Agents work the device in a loop.** The same `device_*` tools drive iOS simulators and Android emulators: look (`device_screenshot`, `device_ui_tree`), act (`device_tap` by label or id, `device_swipe`, `device_type`, `device_button`, `device_open_url`), check again, and `device_reload` after changing code. `device_files` puts your project's photos and documents in the device, for the app's own picker to find. Each action shows as a ring, and on both the iOS and Android panes a bar names the agent at work, with Stop.
 
 
 <p align="center">
@@ -591,11 +621,12 @@ A schedule is a file, `.roque/schedules/<id>.toml` for the project or `~/.roque/
 | Tool | What an agent can do |
 | :--- | :--- |
 | `roque_schedule` | List, create, change, delete and run schedules. What it creates or changes is a proposal you approve. |
+| `roque_job` | Hand Roque a command that takes long, such as a build or a release, which goes on with the chat closed. What the chat couldn't run without asking you waits for your OK. |
 | `roque_process` | See the servers and shells agents left running in the project, with ports and uptime, and stop one. |
 | `roque_user` | Send you a notification, or ask a question whose options show as buttons in the chat. |
 | `roque_info` | Read its own usage limits and API key budget, which team owns a path, the workspace's repos and the project's bots. |
 
-Every agent Roque runs gets these four tools, in Claude Code, Codex and OpenCode. Each call carries the run's signed grant, which names its project, its chat or task, the agent and what it may do, so an agent can't act as another one or reach another project. A schedule an agent proposes waits in the Schedules view (*Proposed by @reviewer via Codex in chat “Fix login”*, Approve or Reject) and never asks for more than the agent's own run had; letting agents schedule without asking is a per-project switch, off by default. Stopping reaches only processes agent runs in the project started, notifications are rate-limited, and every change is logged with who made it. The four cost about 580 tokens of context.
+Every agent Roque runs gets these tools, in Claude Code, Codex and OpenCode, `roque_job` only in a chat. Each call carries the run's signed grant, which names its project, its chat or task, the agent and what it may do, so an agent can't act as another one or reach another project. A schedule an agent proposes waits in the Schedules view (*Proposed by @reviewer via Codex in chat “Fix login”*, Approve or Reject) and never asks for more than the agent's own run had; letting agents schedule without asking is a per-project switch, off by default. Stopping reaches only processes agent runs in the project started, notifications are rate-limited, and every change is logged with who made it. They cost about 580 tokens of context, and `roque_job` about 220 more.
 
 ### See your codebase as a graph
 
@@ -906,7 +937,7 @@ The app and the `roque` CLI start each agent CLI headless (`claude -p --output-f
 - **API keys** live only in the system keychain. A key goes into the environment of the agent you chose, never its arguments, and is masked in chats, saved threads, the brain, the search index and other agents' context. Claude Code and Codex are also told not to pass it to their own commands.
 - **Real permissions.** Each agent's rules become its CLI's own flags: Claude Code's permission mode and allowed tools, Codex's sandbox, Gemini's approval mode.
 - **Local models.** Dictation and embeddings run on your machine; chat titles come from the chat's own CLI and provider.
-- **Web content is untrusted.** The in-app browser exposes nothing of Roque to pages, keeps its own cookies apart from your browsers', sends popups to your browser and asks before any download; HTML artifacts read only their own folder and stay offline unless you allow them.
+- **Web content is untrusted.** The in-app browser exposes nothing of Roque to pages, keeps its own cookies apart from your browsers' (only you can copy some in, a site at a time), opens popups as tabs and only when you click, and asks before any download; HTML artifacts read only their own folder and load nothing from the network unless you allow it.
 - **Live sync stays between your machines.** Off by default; on your network or through a relay your team runs, which forwards ciphertext only; between paired devices (or holders of the team secret) only, end to end encrypted, and only structured lines (branch, goal, step, file paths, interface one-liners), never file contents, prompts or replies.
 - **The team's kit holds no secret.** `.roque/toolkit.toml` names services and placeholders only; Roque refuses to write or set up one with something that looks like a key, tokens stay in each person's keychain, and live sync carries entry keys only.
 - **Vault values never reach a prompt.** Secrets are decrypted only in memory, handed to the processes that use them, redacted (with their base64 and URL forms) from chips, tool output, transcripts and notes, and every reveal or injection is in a chained audit log; prod is kept from agents' tasks by default.
@@ -957,6 +988,7 @@ Everything lives in `~/.roque/settings.json` (comments and trailing commas allow
 | `roque agent run "…" --model PROVIDER/MODEL` · `roque agent models` | One task with Roque's own agent, on an API key or a local model; the models it can use now. |
 | `roque task new\|ls\|show\|assign\|answer\|message\|cancel\|run-now` | Goals and task trees that `roqued` spreads across your agents. |
 | `roque schedule ls\|add\|rm\|run\|enable\|disable\|history` | Prompts that `roqued` runs on a timetable, or when something happens, with an agent, a pipeline or a CLI. |
+| `roque job start\|list\|status\|log\|stop\|retry\|wait\|allow` | Long commands that `roqued` runs, and that go on with the terminal and the chat closed. |
 | `roque accounts ls\|add\|remove\|use` | Accounts per agent CLI, their usage and the one in use. |
 | `roque spend [--today\|--month] [--by key\|agent\|project]` | What runs on API keys cost, from the spend ledger. |
 | `roque init` / `roque uninstall` | Connect agent CLIs to Roque (MCP, hooks, daemon), or disconnect them. |
@@ -964,6 +996,7 @@ Everything lives in `~/.roque/settings.json` (comments and trailing commas allow
 | `roque search TEXT` | Search this project's past conversations from Roque and every agent CLI. |
 | `roque history ls\|show\|merge\|import` | Every CLI's past conversations: list, read one, merge several into a new chat, import a Claude or ChatGPT export. |
 | `roque index` · `roque graph …` | Index the repo; query symbols, callers, impact radius or the repo map. |
+| `roque tool [NAME key=value…]` | One of Roque's tools (the Web pane, the devices, schedules…) from the shell of a run whose CLI takes no MCP servers. |
 | `roque daemon start\|stop\|restart\|status` · `roque doctor` | Manage `roqued` and check the setup. |
 | `roque run CMD` · `roque wrap CLI` | Run a command with compressed output, or open an agent CLI with session hooks. |
 | `roque models list\|pull` · `roque stats` · `roque export\|import` | Local embedding models, token savings and memory export. |
