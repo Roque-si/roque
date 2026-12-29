@@ -108,14 +108,14 @@ Updates are manual for now. API keys go to the Secret Service (GNOME Keyring, KW
 </p>
 
 - **Switch agents mid-thread.** The next agent gets the shared context: earlier turns compressed, the branch handoff, project memory and attached code. An agent that already spoke resumes its native session (`--resume`, `exec resume`, `--session`).
-- **See every window, and the conversation above them.** A ring under the composer shows how full the chosen agent's own session is (Claude Code, Codex and Devin report it; others are estimated). Its card adds what Roque keeps for the whole conversation across every agent, often more than any one window holds, of which each agent receives only what it needs, with the chat's spend. Each chat compacts itself between turns at a threshold you set (85% by default), by the agent's own CLI, the same model, one you choose or Roque's local summary.
+- **See every window, and the conversation above them.** A ring under the composer shows how full the chosen agent's own session is (Claude Code, Codex and Devin report it; others are estimated). Its card adds what Roque keeps for the whole conversation across every agent, often more than any one window holds, of which each agent receives only what it needs, with the chat's spend. Each chat compacts itself between turns at a threshold you set (85% by default), by the agent's own CLI, the same model, one you choose or Roque's local summary. The agent then goes on by itself with what its plan had left, and what you write meanwhile goes right after.
 
 <p align="center">
   <img src="docs/media/context-ring.webp" width="900" alt="The context ring opens its card: how full Claude Code's window is and with what, where it compacts itself, and what Roque keeps for the whole conversation across agents">
 </p>
 
 - **Plans above the composer.** While an agent works, its plan shows as "2 of 5 done". Plans come from each CLI's own todo tool, or from a `Plan:` list for the rest.
-- **Questions answered together.** When an agent asks, every question comes on one card above the composer: a step per question, options with their descriptions, several picks where the question allows, a preview beside the options, *Other…* and a note on each, then a review and one Submit. Nothing reaches the agent before Submit. Claude Code's `AskUserQuestion` and the ACP questions of Kimi, Antigravity CLI and Devin are answered in place; any other CLI's `Question: … Options: A | B` lines become the same card, answered as one message. *Answer in chat instead* (Esc) leaves it to the composer.
+- **Questions answered together.** When an agent asks, every question comes on one card above the composer: a step per question, options with their descriptions, several picks where the question allows, a preview beside the options, *Other…* and a note on each, then a review and one Submit. Nothing reaches the agent before Submit. An agent can also ask without stopping: the card opens at once and it goes on with what doesn't depend on your answer. Claude Code's `AskUserQuestion` and the ACP questions of Kimi, Antigravity CLI and Devin are answered in place; any other CLI's `Question: … Options: A | B` lines become the same card, answered as one message. *Answer in chat instead* (Esc) leaves it to the composer.
 
 <p align="center">
   <picture>
@@ -125,6 +125,7 @@ Updates are manual for now. API keys go to the Secret Service (GNOME Keyring, KW
 </p>
 
 - **Chats take turns on a file.** When agents work in the same folder, the one that needs a file another chat is changing waits until that reply ends, at no cost, and says whom it waits for. On different files they work at the same time, and in worktrees of their own they never meet.
+- **Chats write to each other.** An agent can ask another chat of the project, whichever CLI runs it. The message wakes that chat, even after a reply that was stopped or failed, and the answer comes back to the one that asked. Neither counts as your approval, and after sixteen in a row they stop and tell you where things stand.
 - **Long work goes on without the agent.** A build, a release or a long run of tests can be a job. It belongs to Roque's background service, so it goes on with the chat closed, the model changed or the app quit, and the computer stays awake for it. When it ends, Roque writes in the chat how it went and the agent goes on from there. Waiting for it spends no tokens.
 - **What you send while an agent works is sorted.** A question is answered at once, only reading, and the agent goes on. A task of its own offers **Run in parallel**: another agent does it in its own Git worktree, and you merge it when you like. A correction points at **Steer**. The rest waits its turn, as does anything that isn't clear.
 
@@ -631,10 +632,11 @@ A schedule is a file, `.roque/schedules/<id>.toml` for the project or `~/.roque/
 | `roque_schedule` | List, create, change, delete and run schedules. What it creates or changes is a proposal you approve. |
 | `roque_job` | Hand Roque a command that takes long, such as a build or a release, which goes on with the chat closed. What the chat couldn't run without asking you waits for your OK. |
 | `roque_process` | See the servers and shells agents left running in the project, with ports and uptime, and stop one. |
-| `roque_user` | Send you a notification, or ask a question whose options show as buttons in the chat. |
+| `roque_chat` | List the project's other chats, read one, or write to its agent, whose answer comes back to the chat that asked. |
+| `roque_user` | Send you a notification, or ask a question, which opens on its card above the composer while the agent goes on. |
 | `roque_info` | Read its own usage limits and API key budget, which team owns a path, the workspace's repos and the project's bots. |
 
-Every agent Roque runs gets these tools, in Claude Code, Codex and OpenCode, `roque_job` only in a chat. Each call carries the run's signed grant, which names its project, its chat or task, the agent and what it may do, so an agent can't act as another one or reach another project. A schedule an agent proposes waits in the Schedules view (*Proposed by @reviewer via Codex in chat “Fix login”*, Approve or Reject) and never asks for more than the agent's own run had; letting agents schedule without asking is a per-project switch, off by default. Stopping reaches only processes agent runs in the project started, notifications are rate-limited, and every change is logged with who made it. They cost about 580 tokens of context, and `roque_job` about 220 more.
+Every agent Roque runs gets these tools, in Claude Code, Codex and OpenCode, `roque_job` and `roque_chat` only in a chat. Each call carries the run's signed grant, which names its project, its chat or task, the agent and what it may do, so an agent can't act as another one or reach another project. A schedule an agent proposes waits in the Schedules view (*Proposed by @reviewer via Codex in chat “Fix login”*, Approve or Reject) and never asks for more than the agent's own run had; letting agents schedule without asking is a per-project switch, off by default. Stopping reaches only processes agent runs in the project started, notifications are rate-limited, and every change is logged with who made it. They cost about 580 tokens of context, and `roque_job` about 220 more.
 
 ### See your codebase as a graph
 
