@@ -22,10 +22,18 @@ Roque is a local-first desktop app and CLI that runs Claude Code, Codex, OpenCod
 </p>
 
 <p align="center">
+  <a href="https://www.producthunt.com/products/roque?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-roque">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1356710&amp;theme=dark">
+      <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1356710&amp;theme=light" width="250" height="54" alt="Roque - One workspace and shared memory for all your AI agents | Product Hunt">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-363DDA" alt="License: MIT or Apache-2.0">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-363DDA" alt="Platform: macOS and Windows">
   <img src="https://img.shields.io/badge/built%20with-Rust%20%2B%20GPUI-363DDA" alt="Built with Rust and GPUI">
-  <a href="https://www.producthunt.com/posts/roque"><img src="https://img.shields.io/badge/Product%20Hunt-Roque-DA552F?logo=producthunt&logoColor=white" alt="Roque on Product Hunt"></a>
 </p>
 
 <p align="center">
