@@ -225,7 +225,7 @@ Open another chat in a tab with the **+** over the conversation, or ⌘-click it
 
 ### Follow your chats from your phone
 
-Add an iPhone, an iPad or an Android phone in **Settings › Phones** and it shows this computer's chats as they go. Read a reply, answer a question, allow or deny a command, start a chat, stop an agent, open a file that a reply names, read the changes, commit and push. The agents go on running on your computer, whatever CLI they are; the phone is their remote. Its app isn't in the App Store or Google Play yet: [ask to test it](https://roque.run/product/remote-control/#testers). Notifications aren't available yet.
+Add an iPhone, an iPad or an Android phone in **Settings › Phones** and it shows this computer's chats as they go. Read a reply, answer a question, allow or deny a command, start a chat, stop an agent, open a file that a reply names, read the changes, commit and push. The agents go on running on your computer, whatever CLI they are; the phone is their remote. An iPhone or iPad also tells you when an agent needs you, with the app closed, and you can answer from the notification. Its app isn't in the App Store or Google Play yet: [ask to test it](https://roque.run/product/remote-control/#testers).
 
 <p align="center">
   <picture>
