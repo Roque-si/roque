@@ -56,7 +56,7 @@ You already pay for more than one coding agent. Each one lives in its own termin
 | An agent asks for permission and waits until you are back at your desk. | Your phone shows it, and you allow it, deny it or answer it from there. |
 | Dev servers and watchers agents start keep running unseen. | One Running view: every agent, subagent, process and port, each with Stop. |
 | Skills, MCP servers and commands differ per CLI. | One table of what every agent can use, with one-click sharing and undo. |
-| Recurring checks are a cron job you wrote, or a vendor's cloud. | Schedules: any agent, pipeline or CLI runs a prompt on a timetable, or when a chat ends, a commit lands or a pull request's checks fail, on your Mac, within your limits, and leaves a chat. |
+| Recurring checks are a cron job you wrote, or a vendor's cloud. | Automations: any agent, pipeline or CLI runs a prompt on a timetable, or when a chat or a build ends, a commit lands or a pull request's checks fail, on your Mac, within your limits, and leaves a chat. A script or a plain notification needs no agent at all. |
 
 ## Quickstart
 
@@ -167,7 +167,7 @@ Updates are manual for now. API keys go to the Secret Service (GNOME Keyring, KW
   </picture>
 </p>
 
-- **One calm timeline for every CLI.** Whatever the agent, its work reads as the same one-line rows, in order: *Thoughts*, *Ran …*, *Read 4 files*, *Edited 2 files +12 −3*, *Used Linear · create issue* with the service's logo, the plan where it changed (*2/3 Fetch the remotes*) and the subagents it started. Each opens in place: a command to its folder, highlighted command and output, an edit to its diff, the plan to its checklist. How much shows is yours to choose: each run of steps in **one line** that changes as the agent works (*Running npm test · searched 5 times · read 4 files*, the default), a line per kind, or every step. Once it ends, the work folds into "Worked for 43s · 12 steps" above the answer. Motion is short and quiet, and *Reduce motion* turns it off.
+- **One calm timeline for every CLI.** Whatever the agent, its work reads as the same one-line rows, in order: *Thoughts*, *Ran …*, *Read 4 files*, *Edited 2 files +12 −3*, *Used Linear · create issue* with the service's logo, the plan where it changed (*2/3 Fetch the remotes*) and the subagents it started. Each opens in place: a command to its folder, highlighted command and output, an edit to its diff, the plan to its checklist. How much shows is yours to choose, for every chat or for the one you're in, from the control beside its model: **only the agent's answers**, each run of steps in **one line** that changes as the agent works (*Running npm test · searched 5 times · read 4 files*, the default), a line per kind, or every step. Once it ends, the work folds into "Worked for 43s · 12 steps" above the answer. Motion is short and quiet, and *Reduce motion* turns it off.
 - **Review what a reply changed.** Under each reply, its files with their counts; a click opens the Review tab at that file: the diff with the editor's highlighting, Keep and Undo on every hunk, per file and for everything, ⌥↓ ⌥↑ through the changes and ⌥⇧↓ ⌥⇧↑ through the files. Undo writes the file back only if nobody edited it since, and what you kept stays with the chat.
 
   <picture>
@@ -214,7 +214,7 @@ Updates are manual for now. API keys go to the Secret Service (GNOME Keyring, KW
 
 ### Keep several chats open, side by side
 
-Open another chat in a tab with the **+** over the conversation, or ⌘-click it in the sidebar. ⌥-click puts it beside the one you're in, and any tab can be dragged to an edge: two chats next to each other, or three, each with its own agent. Click one to write in it; the others go on in view. Each comes back where you were reading, with what you were writing, and all of them are there after a restart.
+Open another chat in a tab with the **+** over the conversation, or ⌘-click it in the sidebar. ⌥-click puts it beside the one you're in, and any tab can be dragged to an edge: two chats next to each other, or three, each with its own agent. Click one to write in it; the others go on in view. Each comes back where you were reading, with what you were writing, and all of them are there after a restart. A new chat keeps what you wrote before you send it too: it waits in the sidebar, and *New chat* goes back to it.
 
 <p align="center">
   <picture>
@@ -223,9 +223,20 @@ Open another chat in a tab with the **+** over the conversation, or ⌘-click it
   </picture>
 </p>
 
+### Float the chat over your work
+
+When the files, the page or the terminal are what you want to look at, press ⌘⇧J and the chat floats over them. The conversation leaves the window and the composer stays at its foot, with what the agent does now, its plan, Pause and Stop. Its questions and approvals come there, and so does its answer when it ends, with the files it changed a click away. ⌘⌥J folds it all to a mark in the corner that says whether the agent works, waits for you or is done.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/roque-float-working-dark.webp">
+    <img src="docs/img/roque-float-working-light.webp" width="900" alt="A file across the window and the chat floating over its foot: the composer, and on its top edge what the agent does now, for how long, how far its plan is, Pause and Stop">
+  </picture>
+</p>
+
 ### Follow your chats from your phone
 
-Add an iPhone, an iPad or an Android phone in **Settings › Phones** and it shows this computer's chats as they go. Read a reply, answer a question, allow or deny a command, start a chat, stop an agent, open a file that a reply names, read the changes, commit and push. The agents go on running on your computer, whatever CLI they are; the phone is their remote. An iPhone or iPad also tells you when an agent needs you, with the app closed, and you can answer from the notification. Its app isn't in the App Store or Google Play yet: [ask to test it](https://roque.run/product/remote-control/#testers).
+Add an iPhone, an iPad or an Android phone in **Settings › Phones** and it shows this computer's chats as they go. Read a reply, answer a question, allow or deny a command, start a chat, stop an agent, open a file that a reply names, read the changes, commit and push. The agents go on running on your computer, whatever CLI they are; the phone is their remote. It also tells you when an agent needs you, with the app closed, and you can answer from the notification. Its app isn't in the App Store or Google Play yet: [ask to test it](https://roque.run/product/remote-control/#testers).
 
 <p align="center">
   <picture>
@@ -234,7 +245,7 @@ Add an iPhone, an iPad or an Android phone in **Settings › Phones** and it sho
   </picture>
 </p>
 
-- **Your bots and schedules are there too.** In a message, `@` names a bot or a file of the project, and `/` a command or a skill. *Bots* shows who can work in each project. *Schedules* shows what runs by itself and how its last run went: run it now, turn it off or make a new one.
+- **Your bots and automations are there too.** In a message, `@` names a bot or a file of the project, and `/` a command or a skill. *Bots* shows who can work in each project. *Schedules*, as the phone still calls them, shows what runs by itself and how its last run went: run it now, turn it off or make a new one.
 - **You add each phone at the computer.** Scan a QR code that works once, for two minutes, then press *Add* there. There is no account.
 - **You decide what each one may do.** *Watch*, *Reply* or *Control*, and less in the projects you choose: a project you don't share isn't there for that phone. No phone can add another, turn on Full access or see a secret, and Settings › Phones lists what each one did.
 - **Only the two of them can read it.** Phone and computer talk through Roque's relay, or straight over your Wi-Fi if you turn that on, encrypted end to end.
@@ -384,7 +395,7 @@ Pick a ready-made team, adjust it and start working, or build your own.
   </picture>
 </p>
 
-The sidebar's header names the product showing: **Code by Roque ⌄** or **Shield by Roque ⌄**, both in one window (⌥⌘1, ⌥⌘2, ⌥⌘S to switch). Code's review checks a change while the agent that made it is still there; Shield checks a whole repository on purpose.
+The sidebar's header names the product showing: **Code by Roque ⌄**, **Shield by Roque ⌄** or [**Automations by Roque ⌄**](#automate-what-repeats), all in one window (⌥⌘1, ⌥⌘2, ⌥⌘3, and ⌥⌘S for the next one). Code's review checks a change while the agent that made it is still there; Shield checks a whole repository on purpose.
 
 - **A deep scan.** It maps the attack surface and writes a threat model, runs the scanners over everything with history included (Opengrep with Roque's rules and Betterleaks; Semgrep when it is installed and CodeQL when you allow it), sends one agent per class of bug to hunt in parallel (authorization and IDOR, injection, secrets and cryptography), has a second model judge every finding against the code, and writes a report with the evidence, in Markdown and SARIF.
 - **Whether it is ready to ship.** A project opens on the answer, *Not ready*, *Can't say yet* or *Ready*, with its reasons, what to fix first, and what was checked and what wasn't. A project nobody scanned, or whose code changed since, never reads as ready.
@@ -605,38 +616,60 @@ The task engine runs inside `roqued`, so work goes on when the window closes:
 - **Reviews with a cap:** after 3 rounds of requested changes, the task asks you. Isolated git worktrees per task are optional.
 - **An append-only event log** that tells the whole story of every goal.
 
-### Run agents on a schedule
-
-```sh
-roque schedule add "Nightly review" --when "daily 02:30" --agent reviewer \
-  --permission read-only --only-if-changed --prompt "Review today's changes by severity"
-roque schedule add "Failing checks" --on checks-failed --agent reviewer \
-  --permission read-only --prompt "Find out why the checks failed"
-roque schedule ls             # next and last runs
-roque schedule history nightly-review
-```
+### Automate what repeats
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/img/roque-schedules-dark.webp">
-    <img src="docs/img/roque-schedules-light.webp" width="900" alt="Schedules: each schedule with its next and last run, and one schedule's details and run history">
+    <img src="docs/img/roque-schedules-light.webp" width="900" alt="Automations by Roque: a project's flows on a canvas. Every day at 02:00 the nightly tests run; then the release notes, and if they fail an agent fixes what broke and tells you. The sidebar has the pages, what needs you and every automation by project, and a chat with an agent floats at the foot">
   </picture>
 </p>
 
-A schedule is a file, `.roque/schedules/<id>.toml` for the project or `~/.roque/schedules/` for you, with presets or cron in your time zone, or an event to wait for: a chat that finished, failed or needs you, a commit, a branch updated from its remote, an issue opened or assigned to you, a pull request opened, its checks failed, or a review that asks for changes. `roqued` fires it as a task, so it gets the same caps, usage-limit pauses, account switching and key budgets as any other run. It never fires twice, a run missed while the Mac slept catches up once or is skipped, and runs never stack. A run never sets itself off again, and what others wrote in a pull request or an issue reaches the agent marked as data. Each run leaves a chat, a notification and a history entry. A schedule that arrives with a `git pull` waits for your approval. The page shows the open project's; a menu shows another's, or every project's. Start at login is an opt-in switch, and nothing goes to a vendor's cloud.
+**Automations by Roque** is the third product in the window, beside Code and Shield: work that starts by itself, at a time you set or when something happens. A job fails, an issue is opened, a note of the project's memory no longer matches its code.
+
+- **See the flows, and change them there.** Each automation is a box on a canvas, with what starts it before it and what follows it after: *then*, or *if it fails*. Drag a line from one to another to connect them, or the **+** at its right to add what comes next. Click one for its prompt, its memory and its runs. While it runs its line has its color, with how long it has been at it. The same automations are a list one click away.
+- **Or ask an agent.** The chat floats over the canvas. What an agent proposes comes to it as a dashed box, in its place in the flow, and does nothing until you approve it.
+- **What needs you comes first,** whatever project it is of: a proposal, a script that changed since you approved it, a run that asks you something. *Runs* has every run by day, with what set it off, what it cost and its chat.
+
+<p align="center">
+  <img src="docs/media/automations-canvas.webp" width="900" alt="A box on the canvas opens its details, the plus of another opens a form for what runs after it, and an agent asked for a weekly check proposes one: a dashed box that waits for Approve">
+</p>
+
+```sh
+roque automation add "Nightly review" --when "daily 02:30" --agent reviewer \
+  --permission read-only --only-if-changed --prompt "Review today's changes by severity"
+roque automation add "Failing checks" --on checks-failed --agent reviewer \
+  --permission read-only --prompt "Find out why the checks failed"
+roque automation add "Changelog" --on job-finished --only-job "Release *" \
+  --script scripts/changelog.sh --commands any
+roque automation add "Notes to review" --on brain-inbox --notify
+roque automation ls             # next and last runs
+roque automation history nightly-review
+roque automation memory nightly-review   # what its agent noted down for its next run
+```
+
+- **Begin from a template or from nothing.** Seven are ready to change: triage new issues, look into failing checks on release branches, diagnose failed jobs, test every commit, garden the brain, distill the day and watch the deploy branch.
+- **What starts one.** A preset or cron in your time zone, or an event: a chat, a job or another automation that finished or failed, a chat or a job that needs you, a note of the project's brain that needs a check or waits in its inbox, a commit, a branch updated from its remote, an issue opened or assigned to you, a pull request opened, its checks failed, or a review that asks for changes.
+- **What it does.** One thing: a bot, a pipeline or a CLI with your prompt, a script of yours with no agent, or only a notification, which costs nothing. `roqued` fires an agent's as a task, so it gets the same caps, usage-limit pauses, account switching and key budgets as any other run. Each agent's run leaves a chat, and every run a notification and a line in the history.
+- **What it remembers.** An agent's automation has a memory of its own: short notes its agent leaves for the next run, in a file of yours that never enters git. Its details show it, and you can correct it or empty it.
+- **It never piles up.** It never fires twice, a run missed while the Mac slept catches up once or is skipped, and runs never stack. A run never sets itself off again, and automations that wait for one another stop after three.
+- **You approve what runs.** Each one is a file, `.roque/schedules/<id>.toml` for the project or `~/.roque/schedules/` for you. One that arrives with a `git pull` waits for your approval, and so does every script. What others wrote in a pull request or an issue reaches the agent marked as data.
+
+It opens on the project you have open; a menu shows another's, or every project's. Start at login is an opt-in switch, and nothing goes to a vendor's cloud. Until 0.1.26 they were called schedules: `roque schedule` still works, and your files stay where they are.
 
 ### Let agents use Roque
 
 | Tool | What an agent can do |
 | :--- | :--- |
-| `roque_schedule` | List, create, change, delete and run schedules. What it creates or changes is a proposal you approve. |
+| `roque_automation` | List, create, change, delete and run automations, at a time or when something happens: with a prompt, a script or only a notification. What it creates or changes is a proposal you approve. |
 | `roque_job` | Hand Roque a command that takes long, such as a build or a release, which goes on with the chat closed. What the chat couldn't run without asking you waits for your OK. |
 | `roque_process` | See the servers and shells agents left running in the project, with ports and uptime, and stop one. |
 | `roque_chat` | List the project's other chats, read one, or write to its agent, whose answer comes back to the chat that asked. |
 | `roque_user` | Send you a notification, or ask a question, which opens on its card above the composer while the agent goes on. |
 | `roque_info` | Read its own usage limits and API key budget, which team owns a path, the workspace's repos and the project's bots. |
+| `roque_memory` | Read and write the notes an automation keeps from one run to the next. |
 
-Every agent Roque runs gets these tools, in Claude Code, Codex and OpenCode, `roque_job` and `roque_chat` only in a chat. Each call carries the run's signed grant, which names its project, its chat or task, the agent and what it may do, so an agent can't act as another one or reach another project. A schedule an agent proposes waits in the Schedules view (*Proposed by @reviewer via Codex in chat “Fix login”*, Approve or Reject) and never asks for more than the agent's own run had; letting agents schedule without asking is a per-project switch, off by default. Stopping reaches only processes agent runs in the project started, notifications are rate-limited, and every change is logged with who made it. They cost about 580 tokens of context, and `roque_job` about 220 more.
+Every agent Roque runs gets these tools, in Claude Code, Codex and OpenCode, `roque_job` and `roque_chat` only in a chat and `roque_memory` only in an automation's runs. Each call carries the run's signed grant, which names its project, its chat or task, the agent and what it may do, so an agent can't act as another one or reach another project. An automation an agent proposes waits in Automations by Roque (*Proposed by @reviewer via Codex in chat “Fix login”*, Approve or Reject) and never asks for more than the agent's own run had. Letting agents make them without asking is a per-project switch, off by default, and one with a script or that an event starts waits for you all the same. Stopping reaches only processes agent runs in the project started, notifications are rate-limited, and every change is logged with who made it. They cost about 700 tokens of context, `roque_job` about 220 more, and an automation's `roque_memory` about 105.
 
 ### See your codebase as a graph
 
@@ -832,7 +865,7 @@ Open a folder of repositories or a VS Code / Cursor `.code-workspace` file (`roq
 </p>
 
 - **Keys follow the focus.** In the editor ⌘/ comments the line, ⌘D selects the next match, ⌥↑ and ⌥↓ move lines, ⇧⌥↓ duplicates, ⌘[ and ⌘] outdent and indent, ⌃G goes to a line; outside it the same keys keep their workspace meaning (⌘/ is Keyboard shortcuts). Settings › Keyboard shortcuts says where each key applies.
-- **Tabs the way you expect.** Right-click a tab to pin it, close the others, those to its left or right, or all of them (pinned tabs stay), copy its path or reveal it. Split the workbench into groups side by side or stacked, drag tabs between them or onto a group's edge, and each chat keeps its arrangement across switches and restarts.
+- **Tabs the way you expect.** They look like a browser's: the one you're in is part of its page, they narrow together as more open, the row scrolls with the wheel, and ⌘K ⌘T finds one by its name. A file you click opens in a tab in *italics* that the next file takes, so going through twenty leaves one; a double click, or an edit, keeps it. Right-click a tab to pin it, close the others, those to its left or right, or all of them (pinned tabs stay), copy its path or reveal it. Split the workbench into groups side by side or stacked, drag tabs between them or onto a group's edge, and each chat keeps its arrangement across switches and restarts.
 
 - **VS Code's chords without the wait.** ⌘K ⌘S, ⌘K ⌘0 and ⌘K ⌘J work, and ⌘K still opens the palette at once.
 - **The right language, every time.** From the project's `files.associations`, a modeline, names like `Dockerfile`, `Justfile` or `tsconfig.json`, multi-part extensions (`.d.ts`, `.blade.php`) and the shebang; the status bar shows it and picks another.
@@ -973,7 +1006,7 @@ Everything lives in `~/.roque/settings.json` (comments and trailing commas allow
   "workbench.sideBar.organizeBy": "chats",   // or "branches"
   "workbench.sideBar.location": "left",      // or "right"
   "workbench.tools.location": "right",       // or "left"
-  "chat.steps": "compact",           // an agent's steps in one line; "grouped" by kind, or "every" one
+  "chat.steps": "compact",           // an agent's steps in one line; "grouped" by kind, "every" one, or "answers": none
   "chat.continueInterrupted": false, // a reply Roque closed on goes on by itself when it opens again
   "chat.newWorktree": "never",       // a new chat in a worktree of its own: "never", "ask" or "always"
   "chat.worktreeCopy": [".env", ".env.*"],   // untracked files a new worktree gets
@@ -999,7 +1032,7 @@ Everything lives in `~/.roque/settings.json` (comments and trailing commas allow
 | `roque ask "…" [--agent] [--output json]` | One agent, one job, without the app: for scripts and CI. |
 | `roque agent run "…" --model PROVIDER/MODEL` · `roque agent models` | One task with Roque's own agent, on an API key or a local model; the models it can use now. |
 | `roque task new\|ls\|show\|assign\|answer\|message\|cancel\|run-now` | Goals and task trees that `roqued` spreads across your agents. |
-| `roque schedule ls\|add\|rm\|run\|enable\|disable\|history` | Prompts that `roqued` runs on a timetable, or when something happens, with an agent, a pipeline or a CLI. |
+| `roque automation ls\|add\|rm\|run\|stop\|enable\|disable\|history\|memory` | What `roqued` does by itself, on a timetable or when something happens: a prompt with an agent, a pipeline or a CLI, a script, or a notification. |
 | `roque job start\|list\|status\|log\|stop\|retry\|wait\|allow` | Long commands that `roqued` runs, and that go on with the terminal and the chat closed. |
 | `roque accounts ls\|add\|remove\|use` | Accounts per agent CLI, their usage and the one in use. |
 | `roque spend [--today\|--month] [--by key\|agent\|project]` | What runs on API keys cost, from the spend ledger. |
@@ -1008,7 +1041,7 @@ Everything lives in `~/.roque/settings.json` (comments and trailing commas allow
 | `roque search TEXT` | Search this project's past conversations from Roque and every agent CLI. |
 | `roque history ls\|show\|merge\|import` | Every CLI's past conversations: list, read one, merge several into a new chat, import a Claude or ChatGPT export. |
 | `roque index` · `roque graph …` | Index the repo; query symbols, callers, impact radius or the repo map. |
-| `roque tool [NAME key=value…]` | One of Roque's tools (the Web pane, the devices, schedules…) from the shell of a run whose CLI takes no MCP servers. |
+| `roque tool [NAME key=value…]` | One of Roque's tools (the Web pane, the devices, automations…) from the shell of a run whose CLI takes no MCP servers. |
 | `roque daemon start\|stop\|restart\|status` · `roque doctor` | Manage `roqued` and check the setup. |
 | `roque run CMD` · `roque wrap CLI` | Run a command with compressed output, or open an agent CLI with session hooks. |
 | `roque models list\|pull` · `roque stats` · `roque export\|import` | Local embedding models, token savings and memory export. |
