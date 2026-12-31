@@ -115,7 +115,16 @@ Updates are manual for now. API keys go to the Secret Service (GNOME Keyring, KW
 </p>
 
 - **Plans above the composer.** While an agent works, its plan shows as "2 of 5 done". Plans come from each CLI's own todo tool, or from a `Plan:` list for the rest.
-- **Questions answered together.** When an agent asks, every question comes on one card above the composer: a step per question, options with their descriptions, several picks where the question allows, a preview beside the options, *Other…* and a note on each, then a review and one Submit. Nothing reaches the agent before Submit. An agent can also ask without stopping: the card opens at once and it goes on with what doesn't depend on your answer. Claude Code's `AskUserQuestion` and the ACP questions of Kimi, Antigravity CLI and Devin are answered in place; any other CLI's `Question: … Options: A | B` lines become the same card, answered as one message. *Answer in chat instead* (Esc) leaves it to the composer.
+- **A reply that ends says what you can do.** What it decided, what it asks and what it would do next, each under its heading: a question with a few choices is answered with a click right there, and *Send next step* (or Tab in the empty composer) goes on. One line, or the agent's own words, if you prefer.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/roque-ending-asks-dark.webp">
+    <img src="docs/img/roque-ending-asks-light.webp" width="900" alt="The end of a reply: Decision, with what was decided; Question for you, with its choices as buttons and Other…; Next step. Over the composer, a line says 1 question">
+  </picture>
+</p>
+
+- **Questions answered together.** When an agent asks several, or one that takes more than a click, they come on one card above the composer: a step per question, options with their descriptions, several picks where the question allows, a preview beside the options, *Other…* and a note on each, then a review and one Submit. Nothing reaches the agent before Submit. An agent can also ask without stopping: the card opens at once and it goes on with what doesn't depend on your answer. Claude Code's `AskUserQuestion` and the ACP questions of Kimi, Antigravity CLI and Devin are answered in place; any other CLI's `Question: … Options: A | B` lines become the same card, answered as one message. *Answer in chat instead* (Esc) leaves it to the composer.
 
 <p align="center">
   <picture>
@@ -283,7 +292,7 @@ Limits are held by the CLI's own sandbox, and not every CLI has one. On macOS an
   </picture>
 </p>
 
-- **Pause, not Stop.** ⏸ next to ■ interrupts the agent at the safest point its CLI allows:
+- **Pause, not Stop.** ⏸ next to the red ■, in the composer's corner while an agent works, interrupts the agent at the safest point its CLI allows:
   - Devin gets ACP's `session/cancel`;
   - Claude Code gets its own interrupt, which spares background tasks;
   - Codex and the others get Ctrl-C.
@@ -367,13 +376,13 @@ Pick a ready-made team, adjust it and start working, or build your own.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/img/roque-subagents-cards-dark.webp">
-    <img src="docs/img/roque-subagents-cards-light.webp" width="900" alt="Three subagents Claude Code started, as cards in the reply: one done with its report, two at work with their latest steps, Open and steer and Stop; the sidebar lists them under the chat">
+    <img src="docs/img/roque-subagents-cards-light.webp" width="900" alt="Three subagents Claude Code started, in one frame in the reply: one finished, two at work with what each does now, Open and Stop; the sidebar lists them under the chat">
   </picture>
 </p>
 
-- **A card where each one was spawned.** Its type and title, a status (Working, In background, Done, Failed, Stopped), its model, steps, time and tokens, its last tool calls as they happen and its report folded to a few lines, with *Open and steer* and *Stop*. Subagents started together share a group: "3 agents in parallel · 1 working · 2 done". The sidebar lists the ones at work under their chat.
-- **Open one as its own conversation.** The prompt the main agent gave it, its words and steps, and its report, with a breadcrumb back to the chat.
-- **Steer it where the CLI allows.** In Claude Code the composer sends to that subagent alone ("To the Explore agent only"), without stopping the reply. Where a CLI can't take that, the message goes to the main agent ("@Explore agent: …") and the view says so; a finished subagent's follow-ups go to the main agent too.
+- **A row where each one was spawned.** What it was given, who does it, what it does right now (*Running npm test · 45s*), with *Open* and *Stop*; one that needs you says what it asks, with *Answer*. Three or more started together have a line that counts them, *6 agents · 4 working · 1 needs you*, and fold once they end. The sidebar lists the ones at work under their chat.
+- **Open one as its own conversation.** What it was given, its words and steps as they come, what the command at work prints, its plan and the files it changes, and its report, with the other agents of the reply a click away.
+- **Write to it.** Work your agent hands to another one, whatever its CLI, takes your messages: it reads them at its next step, or at once with *Send now*, and goes on in the same session with nothing lost. It asks and you answer on its page; once it ended, ask it for more. Claude Code's own subagents take messages too. Where a CLI has no way in, the message goes to the main agent and the page says so.
 
 <p align="center">
   <picture>
@@ -444,7 +453,7 @@ The sidebar's header names the product showing: **Code by Roque ⌄**, **Shield 
 - **Every file a reply names opens.** A path in an agent's words is a link when the file is there: a click opens it in Roque at its line, or in its own app when Roque can't show it, and a right click attaches it to the chat, copies its path or reveals it. No click runs a program or a script.
 - **Cards for what a reply made.** A report, a chart, a ZIP archive, a spreadsheet saved in Downloads: each gets a card with its kind and size, with a thumbnail for pictures. HTML and PDF open in the browser, images and SVG with zoom and pan, Markdown rendered, CSV as a table, Mermaid drawn. Each viewer can reveal the file in Finder, open it in its default app or copy its path. Files opened from the tree, quick open, the Git tab or a link go the same way: images, PDF, audio and video open in their viewers, never as text.
 - **`roque_preview`.** Agents can propose a page or a project file through Roque's MCP server; the proposal is a card with Open, never a window that steals focus.
-- **Agents that use the page.** A chat's agent drives its Web pane with `web_*` tools: tabs to open, pick and close, an outline of the page with refs, click, type, hover, scroll, select, keys, files, screenshots, the console, the network log, page settings and waits, all in Roque's own webview (no Chrome, no Playwright). It works on localhost and the sites you opened or named in the chat; any other site asks you first. What you were reading stays in its tab. It attaches your project's files to a post or a form by itself, with no file dialog; any other file asks you first, and one that looks like it holds secrets never goes. It never types into a password field, every action rings the element on the page, and the pane's Stop ends it for that reply. The chat's step shows the page as a live card, then folds to "Used the browser". A read-only chat can look but not click.
+- **Agents that use the page.** A chat's agent drives its Web pane with `web_*` tools: tabs to open, pick and close, an outline of the page with refs, click, type, hover, scroll, select, keys, files, screenshots, the console, the network log, page settings and waits, all in Roque's own webview (no Chrome, no Playwright). It works on localhost and the sites you opened or named in the chat; any other site asks you first, on a card in the chat that finds you wherever you are, for that chat or for good. What you were reading stays in its tab. It attaches your project's files to a post or a form by itself, with no file dialog; any other file asks you first, and one that looks like it holds secrets never goes. It never types into a password field, every action rings the element on the page, and the pane's Stop ends it for that reply. The chat's step shows the page as a live card, then folds to "Used the browser". A read-only chat can look but not click.
 - **Annotate.** Click an element or drag a box in the Web pane (⌘⇧D) and the composer gets its outline, selector, a cropped picture and, in React, Vue or Svelte dev builds, its source file and line.
 - **Developer tools.** The pane's panel button (⌥⌘I) opens Network, Console, Elements and Page settings under the page. Network lists every request with status, type, size, time and a waterfall, filters by type and search (`status:4xx`, `method:POST`), and shows headers, payload, a preview, the response and timing, with Preserve log, Disable cache, throttling (Fast 3G, Slow 3G, Offline) and Copy as cURL. The Console keeps logs, warnings, errors and failed requests with links to the project's files, and runs JavaScript in the page. Elements shows the markup; hovering a node highlights it on the page, picking one on the page selects it, with its box model and computed styles. Page settings lays the page out as an iPhone, Pixel, iPad or laptop (scaled to fit), sets the user agent, touch, color scheme, reduced motion, location, language and time zone, and clears cookies, storage or the cache after asking. WebKit's Web Inspector (Edge DevTools on Windows) is one click away. Agents get the same data: `web_network`, `web_console` and `web_emulate`, with credentials and passwords hidden.
 
@@ -487,7 +496,7 @@ The sidebar's header names the product showing: **Code by Roque ⌄**, **Shield 
   </picture>
 </p>
 
-- **Android emulators in a pane (macOS, Windows, Linux).** Your virtual devices and running emulators in one picker, Boot without an emulator window, the screen inside Roque, and clicks, drags and typing sent to it; Back, Home, Recents and Rotate beside it. Connected phones stay off limits until you allow one in Settings › Devices › Phones.
+- **Android emulators in a pane (macOS, Windows, Linux).** Your virtual devices and running emulators in one picker, Boot without an emulator window, the screen inside Roque, and clicks, drags and typing sent to it; Back, Home, Recents and Rotate beside it. An agent that wants a connected phone asks you first, on a card in the chat: for that chat, or for good (Settings › Devices › Phones).
 - **Build & Run, hot reload and reload.** Gradle, Flutter, React Native and Expo apps build, install and launch on the emulator you chose, with progress in the status bar. Flutter hot reloads and restarts, React Native and Expo reload through Metro, Swift apps use InjectionIII if you turned it on, and native apps rebuild. After an agent's turn changes files, Flutter hot reloads and the web pane reloads by themselves (Settings › Devices).
 - **Agents work the device in a loop.** The same `device_*` tools drive iOS simulators and Android emulators: look (`device_screenshot`, `device_ui_tree`), act (`device_tap` by label or id, `device_swipe`, `device_type`, `device_button`, `device_open_url`), check again, and `device_reload` after changing code. `device_files` puts your project's photos and documents in the device, for the app's own picker to find. Each action shows as a ring, and on both the iOS and Android panes a bar names the agent at work, with Stop.
 
