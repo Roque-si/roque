@@ -512,6 +512,7 @@ The sidebar's header names the product showing: **Code by Roque ⌄**, **Shield 
 
 - **A brain in Markdown.** Decisions, pitfalls, conventions, how-tos and preferences live in `.roque/brain` (it opens in Obsidian). Every agent, Devin and other ACP agents included, saves notes with the `brain_remember` tool (or `Remember:` lines); near-duplicates merge.
 - **You decide what stays.** *Rebuild from conversations* reads the project's past Roque chats and CLI sessions, incrementally and with an estimate first, and proposes notes into an inbox grouped by topic, each linked to the turn it came from: keep, edit, merge or discard, in bulk, with undo. Notes are content-addressed and anchored to blobs, symbols and fingerprints, so they follow code that moves or is renamed, go *stale* when it changes, and stay on their branch until it merges.
+- **It finds the note that answers you.** Each note keeps the questions it answers, so *why doesn't the invoice add up?* finds *VAT is worked out by line*. Agents get what answers your message, from every repository of the project, and nothing when no note does. *Write questions* gives them to the notes you already have, once you've seen what it takes. With an embedding model on your computer, notes are found by meaning too, and across languages. `roque brain eval` says how well yours are found.
 - **Memory when it matters.** When Claude Code or Codex is about to read or edit a file, Roque hands it the notes anchored to that file, pitfalls first, once per session. OpenCode gets them after the tool runs (from a terminal, with `roque init`) or on its next turn.
 - **Reviews teach the team.** When a reviewer asks for changes, the reasons are saved as pitfalls on the code they concern, so the next agent that touches it, whatever its CLI, already knows. An approval raises their confidence.
 - **Search everything.** ⌘K searches Roque's chats and your Claude Code, Codex, Gemini CLI, OpenCode and Devin sessions; with the local embedding model it also matches by meaning and across languages.
@@ -1046,7 +1047,7 @@ Everything lives in `~/.roque/settings.json` (comments and trailing commas allow
 | `roque accounts ls\|add\|remove\|use` | Accounts per agent CLI, their usage and the one in use. |
 | `roque spend [--today\|--month] [--by key\|agent\|project]` | What runs on API keys cost, from the spend ledger. |
 | `roque init` / `roque uninstall` | Connect agent CLIs to Roque (MCP, hooks, daemon), or disconnect them. |
-| `roque brain …` · `roque memory …` | Project brain and memories: search, remember, import from the CLIs, curate. |
+| `roque brain …` · `roque memory …` | Project brain and memories: search, remember, import from the CLIs, curate, write the questions notes answer, and check how well they are found. |
 | `roque search TEXT` | Search this project's past conversations from Roque and every agent CLI. |
 | `roque history ls\|show\|merge\|import` | Every CLI's past conversations: list, read one, merge several into a new chat, import a Claude or ChatGPT export. |
 | `roque index` · `roque graph …` | Index the repo; query symbols, callers, impact radius or the repo map. |
